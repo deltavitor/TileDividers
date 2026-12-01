@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- 
+		Only loaded with Better Architect Menu (see LoadFolders.xml), because the
+		TD_Dividers section it points at only exists with that mod 
+	-->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="TD_Divider_Base"]/designationCategory</xpath>
+		<value>
+			<designationCategory>TD_Dividers</designationCategory>
+		</value>
+	</Operation>
+</Patch>

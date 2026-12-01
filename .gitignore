@@ -1,0 +1,20 @@
+# --- Build output ---
+TileDividers/Assemblies/*.dll
+bin/
+obj/
+ 
+# --- Local build configuration (game path etc.) ---
+Directory.Build.props
+*.csproj.user
+ 
+# --- IDEs / editors ---
+.vs/
+.idea/
+.vscode/
+*.suo
+*.swp
+ 
+# --- OS files ---
+.DS_Store
+Thumbs.db
+desktop.ini

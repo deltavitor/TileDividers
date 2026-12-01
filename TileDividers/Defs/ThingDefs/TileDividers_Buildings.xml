@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Shared properties for ALL dividers -->
+	<ThingDef Name="TD_Divider_Base" ParentName="BuildingBase" Abstract="True">
+		<thingClass>TileDividers.Building_TileDivider</thingClass>
+		<category>Building</category>
+		<altitudeLayer>Building</altitudeLayer>
+		<drawerType>MapMeshOnly</drawerType>
+		<rotatable>true</rotatable>
+		<defaultPlacingRot>North</defaultPlacingRot>
+
+		<passability>Standable</passability>
+		<pathCost>90</pathCost>
+
+		<fillPercent>0.60</fillPercent>
+		<blockWind>true</blockWind>
+		<blockLight>true</blockLight>
+		<useHitPoints>true</useHitPoints>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<repairEffect>Repair</repairEffect>
+		<filthLeaving>Filth_RubbleBuilding</filthLeaving>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>0</Flammability>
+		</statBases>
+
+		<designationCategory>Furniture</designationCategory>
+
+		<building>
+			<isEdifice>false</isEdifice>
+			<paintable>true</paintable>
+			<isInert>true</isInert>
+		</building>
+
+		<graphicData>
+			<graphicClass>TileDividers.Graphic_TileDivider</graphicClass>
+			<drawSize>(1,2)</drawSize>
+			<drawOffset>(0,0,0)</drawOffset>
+		</graphicData>
+	</ThingDef>
+
+	<!-- Metallic dividers -->
+	<ThingDef Name="TD_Divider_MetallicBase" ParentName="TD_Divider_Base" Abstract="True">
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>2</costStuffCount>
+	</ThingDef>
+
+	<!-- Glass dividers -->
+	<ThingDef Name="TD_Divider_GlassBase" ParentName="TD_Divider_Base" Abstract="True">
+		<blockLight>false</blockLight>
+		<costList>
+			<Steel>2</Steel>
+		</costList>
+		<graphicData>
+			<shaderType>Transparent</shaderType>
+			<color>(0.78,0.92,1.0)</color>
+		</graphicData>
+	</ThingDef>
+
+
+	<!-- Metallic -->
+
+	<ThingDef ParentName="TD_Divider_MetallicBase">
+		<defName>TD_Divider</defName>
+		<label>divider</label>
+		<description>A thin panel along the edge of a tile.</description>
+
+		<uiIconPath>TileDividers/Metallic/Divider/TD_Divider_icon</uiIconPath>
+		<graphicData>
+			<texPath>TileDividers/Metallic/Divider/TD_Divider</texPath>
+		</graphicData>
+	</ThingDef>
+
+	<ThingDef ParentName="TD_Divider_MetallicBase">
+		<defName>TD_CornerDivider</defName>
+		<label>corner divider</label>
+		<description>A thin panel that wraps around a corner of a tile.</description>
+
+		<uiIconPath>TileDividers/Metallic/CornerDivider/TD_CornerDivider_icon</uiIconPath>
+		<graphicData>
+			<texPath>TileDividers/Metallic/CornerDivider/TD_CornerDivider</texPath>
+		</graphicData>
+	</ThingDef>
+
+	<ThingDef ParentName="TD_Divider_MetallicBase">
+		<defName>TD_PostDivider</defName>
+		<label>post divider</label>
+		<description>A small post that fills the inner corner where two dividers meet.</description>
+
+		<uiIconPath>TileDividers/Metallic/PostDivider/TD_PostDivider_icon</uiIconPath>
+		<graphicData>
+			<texPath>TileDividers/Metallic/PostDivider/TD_PostDivider</texPath>
+		</graphicData>
+	</ThingDef>
+
+
+	<!-- Glass -->
+
+	<ThingDef ParentName="TD_Divider_GlassBase">
+		<defName>TD_GlassDivider</defName>
+		<label>glass divider</label>
+		<description>A thin glass panel along the edge of a tile. Lets light through.</description>
+
+		<uiIconPath>TileDividers/Glass/GlassDivider/TD_GlassDivider_icon</uiIconPath>
+		<graphicData>
+			<texPath>TileDividers/Glass/GlassDivider/TD_GlassDivider</texPath>
+		</graphicData>
+	</ThingDef>
+
+	<ThingDef ParentName="TD_Divider_GlassBase">
+		<defName>TD_GlassCornerDivider</defName>
+		<label>glass corner divider</label>
+		<description>A thin glass panel that wraps around a corner of a tile. Lets light through.</description>
+
+		<uiIconPath>TileDividers/Glass/GlassCornerDivider/TD_GlassCornerDivider_icon</uiIconPath>
+		<graphicData>
+			<texPath>TileDividers/Glass/GlassCornerDivider/TD_GlassCornerDivider</texPath>
+		</graphicData>
+	</ThingDef>
+
+	<ThingDef ParentName="TD_Divider_GlassBase">
+		<defName>TD_GlassPostDivider</defName>
+		<label>glass post divider</label>
+		<description>A small solid post that fills the inner corner where two glass dividers meet.</description>
+
+		<!-- The post itself is opaque, unlike the glass panels -->
+		<blockLight>true</blockLight>
+
+		<uiIconPath>TileDividers/Glass/GlassPostDivider/TD_GlassPostDivider_icon</uiIconPath>
+		<graphicData>
+			<texPath>TileDividers/Glass/GlassPostDivider/TD_GlassPostDivider</texPath>
+		</graphicData>
+	</ThingDef>
+</Defs>
